@@ -47,3 +47,5 @@ Seemed like we were finally getting somewhere cause once I typed in \\[server ip
 When I clicked on the "homes" folder, I got the same error however. Now if I typed in the shares folder along with the \\ip address I probably would've been able to access it but me being me, I wanted to see if I could just click the folder for convenience sake.
 
 I followed the next advice suggested on the site which was to change the share permission to Everyone.
+
+FINALLY FOUND A SOLUTION WONT TYPE IT IN TONIGHT CAUSE ITS TOO LATE BUT THIS VIDEO HELPED ME OUT. TLDR I HAD TO CREATE A STORAGE PERMISSIONS THING AND ADD USER JOEY TO IT. ONCE DONE I CREATED A NEW SHARE USING THE STORAGE PERMISSIONS AND BAM THERE WE GO! https://www.youtube.com/watch?v=R-5jbDTCsOE&t=523s
