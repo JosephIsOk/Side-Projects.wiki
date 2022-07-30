@@ -23,6 +23,10 @@ If you intend to install plugins, some may prompt you an error 128 (could not re
 
 Click on Network -> Static Routes. Once there click the **ADD** button. You'll be prompted to enter a _Destination Address_ and _Gateway Address_ (there's also a description box but that doesn't need to be filled out. Set the _Destination_ address to the one you're using for the TrueNAS server and the _Gateway_ address to your router IP address. Once done click the _Submit_ button.
 
+## Setting Up Global Configuration
+
+If you set up a Default Gateway and still seem to be having the same issue, another fix could be that you don't have a DNS Server set up. To do this head on over to Network -> Global Configuration. From there, enter at least 1 Name Server (I used googles aka 8.8.8.8) and a IPv4 Default Gateway (Router Address). You can find your default gateway address by typing ipconfig /all in Command Prompt. Once done hit **Save** and restart the network.
+
 ## Windows 10 can't access TrueNas Share
 
 Windows cannot access \\ Error.
