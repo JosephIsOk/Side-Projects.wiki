@@ -11,3 +11,9 @@ Before I go into how I managed to setup a 24/7 minecraft server, there's a few t
 As mention previously, this is going to be hosted via TrueNAS so if you want to do this while on there, you'll have to refer back to my other wiki covering how to set up a headless NAS server. 
 
 On the main page at the left side of the screen, click **Plugins**. Select the Pool you want to store your MC data on. Once done open up _Browse a Collection_ and select **Community**. Because MineOS is a community plugin, you can only access it via doing that. Click Install
+
+## Port Forward IP Address
+
+Source: [How to: Port forward your Minecraft server (ANY VERSION) | Working by TroubleChute](https://www.youtube.com/watch?v=X75GbRaGzu8&t=291s)
+
+In order to have people that (isn't connected to your router) connect anywhere around the world you'll need to Port Forward your IP address. To do so, 
