@@ -4,7 +4,9 @@ A journal that contains information related to projects I've been working on. Ty
 
 ## To Do List
 
-* Creating and configuring a NAS Server [85% completion].
+* Creating and configuring a NAS Server [95% completion].
+
+* Setting Up a Minecraft Server (Extension of NAS Server) [0% completion].
 
 * Using a Raspberry Pi to create a security camera of some sort (something that records motion) [0% completion].
 
