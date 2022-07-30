@@ -1,9 +1,21 @@
 
-## Setting Up a Static IP Address
+## Setting Up a Static IP Address via TrueNAS
 
 On the TrueNAS GUI website, open up shell. Once loaded type in the following command: `/etc/netcli`. This will open up the configuration menu for your NAS server.
 
-Go to Network -> Interfaces to check whether or not DHCP is enabled. If DHCP is enabled click the right arrow and select _Edit_. Uncheck the _DHCP_ box. At the IP Addresses section, select an IP Address that falls in the range of your router (you can find out the range of available hosts by finding out the subnet mask. Once done click apply. To test if the ip address matches the one you currently have set, you can click the _Test Changes_ located at around the top of the screen (below _Interfaces_). Once done, click save changes.
+Go to Network -> Interfaces to check whether or not DHCP is enabled. If DHCP is enabled click the right arrow and select _Edit_. Uncheck the _DHCP_ box. At the IP Addresses section, select an IP Address that falls in the range of your router (you can find out the range of available hosts by finding out either the subnet mask or CIDR. Once done click apply. To test if the IP address matches the one you currently have set, you can click the _Test Changes_ located at around the top of the screen (below _Interfaces_). Once done, click save changes.
+
+## Reserving a Static IP Address via Router
+
+I figured that in order to avoid other devices obtaining a static IP address dedicated to the TrueNAS server, I'd have to Reserve it via router network configuration.
+Because every router model has a different interface, some of the things being said may not be exact to your router. The router I'm working on is a **LINKSYS WRT3200ACM** model.
+
+NOTE: For this one I had to contact LinkSYS support to see whether it was possible to reserve a STATIC IP address and not a DHCP IP address given how with DHCP, your IP address can change whereas with STATIC it always uses the same IP address. It seems however that while this may be the case for devices, when reserving an address via router, either or is fine.
+
+To do this, I first signed in to the router (typed in the IP address for the router in the web url to get to the login page).
+Once there, I went to the Network Map, clicked on the NAS Server -> Edit DHCP Reservation. From there, I found the IP address that I wanted to reserve. I checked the box next to it and clicked **Add DHCP Reservation**. Once done I hit **Ok**. It gave me a warning that the device with that address might have some connectivity issues but after a bit, it was all set.
+
+Helpful tip: In case if the IP address that you want to reserve doesn't appear, you can actually add it manually by clicking the **Manually add device reservation** button located below _Reserved Addresses_.
 
 ## Windows 10 can't access TrueNas Share
 
@@ -37,15 +49,28 @@ One of the solutions I tried was to Turn on the SMB 1.0 support feature from Con
 
 - Select Programs > Programs and Features > Turn Windows features on or off > SMB 1.0/CIFS File Sharing Support
 
-- Check SMB 1.0/CIFS Client, and then press Enter
+- Checked the box next to SMB 1.0/CIFS Client, and then press Enter
 
 Once done, I restarted my PC.
 
 Seemed like we were finally getting somewhere cause once I typed in \\[server ip address] it didn't prompt me an error. Instead I was welcomed with this: 
 ![image](https://user-images.githubusercontent.com/70912131/181840453-61f72caa-a1f4-45d9-ad6b-ff64aabfcb6a.png)
 
-When I clicked on the "homes" folder, I got the same error however. Now if I typed in the shares folder along with the \\ip address I probably would've been able to access it but me being me, I wanted to see if I could just click the folder for convenience sake.
+When I clicked on the "homes" folder, I got the same error however. Now if I typed in the shares folder along with the \\ip address I probably would've been able to access it but me being me, I wanted to see if I could just click the folder for convenience sake. (FUTURE NOTE: Even when I typed in the correct directory I still wasn't able to access it. This was fine however cause I figured that it might actually have something to do with TrueNAS (in particular storage permissions)). 
 
-I followed the next advice suggested on the site which was to change the share permission to Everyone.
+Once I had a lead on where the issue might be occuring, I did a bit of research online and came across [THIS](https://www.youtube.com/watch?v=R-5jbDTCsOE&t=523s) video.
 
-FINALLY FOUND A SOLUTION WONT TYPE IT IN TONIGHT CAUSE ITS TOO LATE BUT THIS VIDEO HELPED ME OUT. TLDR I HAD TO CREATE A STORAGE PERMISSIONS THING AND ADD USER JOEY TO IT. ONCE DONE I CREATED A NEW SHARE USING THE STORAGE PERMISSIONS AND BAM THERE WE GO! https://www.youtube.com/watch?v=R-5jbDTCsOE&t=523s
+I couldn't believe that I haven't thought about this earlier but I had to assign permissions to the storage via assigning a group I had created earlier to it and give access for it to R+W. This took a bit of time but compared to all of the other troubleshooting steps that I did prior to this, it seemed like it was nothing.
+I'll break down the process into 3 separate sections.
+
+### Creating a New Dataset
+
+On the TrueNAS GUI main menu, on the left side of the screen locate Storage -> Pools -> Click on the 3 dots next to the storage pool that you wish to use -> Add dataset. Once there, give it a name, leave everything else as it is and hit submit (default settings for the dataset is fine unless you want to make some changes to it though I'd recommend doing a bit of research before messing around with it). Once done, in the storage pool, navigate to the dataset you just created and hit the 3 dots -> edit permissions. By default it should be set to linux default settings. In order to add a group/user to it, you're gonna want to click the button labelled _USE ACL MANAGER_. Select a Preset ACL (note: for security purposes, it'd be ideal to select **RESTRICTED** however because I wasn't focusing on security but rather simply getting this to work I selected **OPEN**. Once you've selected the preset go on over to _User_ and use the one you've made previously (if you can't remember what the user name was head on over to Accounts -> Users). Do the same thing for group (again, if you can't remember, Accounts -> Groups). Be sure to check the _Apply User_ box and the _Apply Group_ box. This is mainly if you already have other Users/Groups that already have been added to the ACL Preset. 
+
+If you've set the present to _OPEN_ you don't need to worry about this, however if it's set to _RESTRICTED_ follow this step. In the _group@_ under _Permissions_, set it to Full Control. That way the users in said groups can have full control over the storage and what they want to do. Hit save.
+
+### Create Windows SMB Share
+
+Navigate to Sharing -> Windows Shares (SMB). Go to MNT -> Pool (Storage that you're using) and select the ACL permissions that you just set up. Give it a name, you can leave the defaults as is and hit **Submit**. To test it out you can open up (on anything but your NAS server) file explorer and type in the directory path `\\[ip address to the NAS server]`. Once done hit enter and you should be prompted a username and password. Enter the credentials and then BAM! You can now remotely transfer data onto the NAS storage.
+
+
