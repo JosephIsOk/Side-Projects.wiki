@@ -17,6 +17,12 @@ Once there, I went to the Network Map, clicked on the NAS Server -> Edit DHCP Re
 
 Helpful tip: In case if the IP address that you want to reserve doesn't appear, you can actually add it manually by clicking the **Manually add device reservation** button located below _Reserved Addresses_.
 
+## Setting Up a Default Gateway For NAS Server
+
+If you intend to install plugins, some may prompt you an error 128 (could not resolve host/connect to server). One way you can fix this is by adding a Static Route to your TrueNAS server. In order to do this:
+
+Click on Network -> Static Routes. Once there click the **ADD** button. You'll be prompted to enter a _Destination Address_ and _Gateway Address_ (there's also a description box but that doesn't need to be filled out. Set the _Destination_ address to the one you're using for the TrueNAS server and the _Gateway_ address to your router IP address. Once done click the _Submit_ button.
+
 ## Windows 10 can't access TrueNas Share
 
 Windows cannot access \\ Error.
