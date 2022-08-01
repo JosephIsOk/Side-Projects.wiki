@@ -1,3 +1,21 @@
+## Specs/Programs I'll be using
+
+CPU: Intel i3 10105f (comes with a CPU Cooler)
+Motherboard: Gigabyte B560M DS3H AC
+Memory: Power X Gaming Turbine 8GBx2 DDR4 3200
+Storage: Teamgroup m.2 NVMe SSD 512GB
+Case: Eclipse P360A
+
+
+## Details
+
+The goal for this project is to create a NAS Server. Initially I thought because I don't have a GPU installed nor does my CPU have integrated that it would be quite challenging to set up one. However I learnt that the way in which systems boot up is typically they look for the contents within each drive and see which one has an OS in it. Once found, it'll then boot up the OS. Also if you have access to a PC that can provide graphics, you can do most of the set up there to see whether or not it works. If you know it works, you can then sign in to your router and obtain the Servers IP Address through there.
+
+## Setting TrueNAS onto a Bootable Drive.
+
+In order to do this, you'll want to get the ISO file for TrueNAS (can be found on their website) as well as a software that can help bootup TrueNAS (I went with balenaEtcher).
+
+
 
 ## Setting Up a Static IP Address via TrueNAS
 
