@@ -5,9 +5,13 @@ While I was configuring my NAS and trying to install a linux ISO onto a bootable
 The first solution I attempted to do was to create a new policy in **Registry Editor** pretty much allowing me to read the content within the USB flash drive. I figured that the issue was being caused due to the lack of permissions. To do this I went to: H-KEY Local Machine -> System -> Control Set 001 -> Right clicked on **Control** and created a new key (gave it a proper name i.e. "Storage Device Perms"). Once done I right clicked the new key I created and created a Q-WORD (64bit Value (based on your system it'll either be 32bit or 64bit).
 
 Once done I then ran Command Prompt as an Administrator and typed in the following commands:
+
 `diskpart`
+
 `list disk`
+
 `select disk 3` (The Flash Drive I wanted to make changes to was "3").
+
 `attributes disk clear readonly`
 
 Once done with that I gave it a go again but to no avail. I wasn't able to format it.
